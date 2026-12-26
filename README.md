@@ -1,19 +1,24 @@
 # Meracle Tech
 
-I build small tools to answer practical questions. Two I’ve been working on lately are **“Which purchase costs less over time?”** and **“Is this GitHub issue actually offering a reward?”**
+I build small tools for repetitive tasks. My current focus is Python automation, working with public APIs and testing what happens when inputs or services fail.
 
-### [Ownership Cost](https://github.com/Meracle-Tech/ownership-cost) · JavaScript
+## What I’m working on
 
-Compare two purchases in an offline calculator. In the sample, the cheaper printer saves S$21 in year one but costs S$257 more over three years. Change the estimates to see when the decision flips.
+**[Profile Link Check](tools/README.md)** · Python, GitHub REST API
 
-[Download the calculator](https://github.com/Meracle-Tech/ownership-cost/archive/refs/heads/main.zip) · [See the calculation](https://github.com/Meracle-Tech/ownership-cost#try-the-example)
+A broken link and a temporary API failure need different fixes. This script checks the GitHub links in this profile and reports unavailable files separately from timeouts and rate limits. [Implementation](tools/check_links.py) · [Offline tests](tools/test_links.py)
 
-### [Bounty Filter](https://github.com/Meracle-Tech/bounty-filter) · Python
+**[Bounty Filter](https://github.com/Meracle-Tech/bounty-filter)** · Python, command line
 
-A command-line tool for reviewing public GitHub issues. It skips common false leads such as fee-based contests and people proposing their own price. It flags which details still need a maintainer’s confirmation.
+A search experiment that started with a problem I ran into on GitHub. A contributor asking for $50 can look just like a maintainer offering $50. The filter removes common proposal patterns and leaves the final judgement to a person. [Filtering tests](https://github.com/Meracle-Tech/bounty-filter/blob/main/test_bounty.py)
 
-[Try the offline example](https://github.com/Meracle-Tech/bounty-filter#try-it-offline) · [Read the tests](https://github.com/Meracle-Tech/bounty-filter/blob/main/test_bounty.py)
+**[Ownership Cost](https://github.com/Meracle-Tech/ownership-cost)** · JavaScript, Playwright
 
----
+A small browser calculator with a year-by-year comparison. [Try it](https://meracle-tech.github.io/ownership-cost/) · [Browser checks](https://github.com/Meracle-Tech/ownership-cost/blob/main/test_browser.py)
 
-I’m learning by building with AI assistance. Each project includes a worked example and tests you can run yourself. Found an edge case? Open an issue in the relevant project with sample inputs and the result you expected.
+## Learning notes
+
+I use AI assistance to build and test these projects. The exercises below started in GitHub Learning Lab.
+
+- **Python** — [Run a command from another folder](https://github.com/Meracle-Tech/python-random-quote/blob/master/test_quotes.py) to catch assumptions about file paths.
+- **Ruby** — [Check blank input and end of file](https://github.com/Meracle-Tech/ruby-course/blob/master/test_color.rb) without an interactive session.
