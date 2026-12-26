@@ -1,24 +1,21 @@
 # Meracle Tech
 
-I build small tools for repetitive tasks. My current focus is Python automation, working with public APIs and testing what happens when inputs or services fail.
+I like building small tools for chores I keep putting off. The latest one checks the links on this page.
 
-## What I’m working on
+## [Profile Link Check](tools/README.md)
 
-**[Profile Link Check](tools/README.md)** · Python, GitHub REST API
+If a page times out, I’d rather check it again later than delete the link. This Python script reports timeouts separately from missing files. It also checks relative paths across multiple Markdown files without going online.
 
-A broken link and a temporary API failure need different fixes. This script checks the GitHub links in this profile and reports unavailable files separately from timeouts and rate limits. [Implementation](tools/check_links.py) · [Offline tests](tools/test_links.py)
+[Source](tools/check_links.py) | [Tests](tools/test_links.py) | [GitHub Actions](https://github.com/Meracle-Tech/Meracle-Tech/actions/workflows/check.yml)
 
-**[Bounty Filter](https://github.com/Meracle-Tech/bounty-filter)** · Python, command line
+## Other projects
 
-A search experiment that started with a problem I ran into on GitHub. A contributor asking for $50 can look just like a maintainer offering $50. The filter removes common proposal patterns and leaves the final judgement to a person. [Filtering tests](https://github.com/Meracle-Tech/bounty-filter/blob/main/test_bounty.py)
+- **[Bounty Filter](https://github.com/Meracle-Tech/bounty-filter)** - A Python script that filters GitHub issues. The tricky part is telling a $50 offer apart from someone asking for $50.
+- **[Ownership Cost](https://github.com/Meracle-Tech/ownership-cost)** - A small JavaScript calculator. [Try the printer example](https://meracle-tech.github.io/ownership-cost/) and switch from three years to one. The cheaper option changes.
 
-**[Ownership Cost](https://github.com/Meracle-Tech/ownership-cost)** · JavaScript, Playwright
+## Practice
 
-A small browser calculator with a year-by-year comparison. [Try it](https://meracle-tech.github.io/ownership-cost/) · [Browser checks](https://github.com/Meracle-Tech/ownership-cost/blob/main/test_browser.py)
+I use AI assistance for code and tests. These two exercises grew out of GitHub Learning Lab.
 
-## Learning notes
-
-I use AI assistance to build and test these projects. The exercises below started in GitHub Learning Lab.
-
-- **Python** — [Run a command from another folder](https://github.com/Meracle-Tech/python-random-quote/blob/master/test_quotes.py) to catch assumptions about file paths.
-- **Ruby** — [Check blank input and end of file](https://github.com/Meracle-Tech/ruby-course/blob/master/test_color.rb) without an interactive session.
+- [Python](https://github.com/Meracle-Tech/python-random-quote/blob/master/test_quotes.py) - What happens if you run a script from a different folder?
+- [Ruby](https://github.com/Meracle-Tech/ruby-course/blob/master/test_color.rb) - How should a prompt handle a blank line or the end of a file?
