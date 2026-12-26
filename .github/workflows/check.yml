@@ -1,0 +1,22 @@
+name: Profile checks
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', 'README.md', '.github/workflows/check.yml']
+  pull_request:
+    paths: ['tools/**', 'README.md', '.github/workflows/check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: profile-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools -v
+      - run: python3 tools/check_links.py --local-only --root . README.md tools/README.md

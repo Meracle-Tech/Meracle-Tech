@@ -64,17 +64,17 @@ def status(api):
         return 0
 
 
-def check(text, lookup=status, root=None):
+def check(text, lookup=status, root=None, *, local_only=False, boundary=None):
     for line, url in links(text):
         try:
             parsed = urlsplit(url)
             if root and not parsed.scheme and not parsed.netloc and parsed.path:
                 target = (root / unquote(parsed.path)).resolve()
-                if not target.is_relative_to(root):
+                if not target.is_relative_to(boundary or root):
                     raise ValueError('path outside document directory')
                 yield line, 'OK' if target.exists() else 'UNAVAILABLE', url
                 continue
-            api = endpoint(url)
+            api = None if local_only else endpoint(url)
         except ValueError:
             yield line, 'INVALID', url
             continue
@@ -88,16 +88,24 @@ def check(text, lookup=status, root=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('path', type=Path, nargs='?', default=Path('README.md'))
+    parser.add_argument('paths', type=Path, nargs='*', default=[Path('README.md')])
+    parser.add_argument('--local-only', action='store_true', help='Never contact GitHub')
+    parser.add_argument('--root', type=Path, help='Allow files inside this project directory')
     args = parser.parse_args()
-    try:
-        text = args.path.read_text(encoding='utf-8')
-    except (OSError, UnicodeError) as exc:
-        parser.error(str(exc))
     outcomes = set()
-    for line, result, url in check(text, root=args.path.resolve().parent):
-        print(f'{line:4}  {result:11} {url!r}')
-        outcomes.add(result)
+    boundary = args.root.resolve() if args.root else None
+    for source in args.paths:
+        path = source.resolve()
+        if boundary and not path.is_relative_to(boundary):
+            parser.error(f'{path} is outside the project root')
+        try:
+            text = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeError) as exc:
+            parser.error(str(exc))
+        for line, result, url in check(text, root=path.parent, boundary=boundary,
+                                      local_only=args.local_only):
+            print(f'{source}:{line}  {result:11} {url!r}')
+            outcomes.add(result)
     if outcomes & {'INVALID', 'UNAVAILABLE'}:
         return 1
     if 'UNKNOWN' in outcomes or 'OK' not in outcomes:

@@ -37,3 +37,16 @@ class ProfileTests(unittest.TestCase):
         root = Path(__file__).resolve().parent
         rows = check('[a](check_links.py) [b](absent.file) [c](../other)', root=root)
         self.assertEqual([r[1] for r in rows], ['OK', 'UNAVAILABLE', 'INVALID'])
+
+    def test_local_only_never_contacts_api(self):
+        def fail(url):
+            self.fail('Unexpected network request')
+        self.assertEqual(list(check(f'[x]({ROOT})', fail, local_only=True)),
+                         [(1, 'SKIP', ROOT)])
+
+    def test_nested_document_can_link_inside_project(self):
+        from pathlib import Path
+        folder = Path(__file__).resolve().parent
+        rows = check('[x](../README.md) [y](../../outside.md)',
+                     root=folder, boundary=folder.parent)
+        self.assertEqual([r[1] for r in rows], ['OK', 'INVALID'])
